@@ -9,15 +9,17 @@ jobs:
     steps:
       - name: Get code
         uses: actions/checkout@v7
-      - name: Cache dependencies
-        id: cache
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
-      - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: npm ci
+      - name: run custom dependency action
+        uses: ./.github/action/cached_deps
+      # - name: Cache dependencies
+      #   id: cache
+      #   uses: actions/cache@v6
+      #   with:
+      #     path: node_modules
+      #     key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
+      # - name: Install dependencies
+      #   if: steps.cache.outputs.cache-hit != 'true'
+      #   run: npm ci
       - name: Lint code
         run: npm run lint
   test:
@@ -26,7 +28,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: run custom dependency action
-        run: ./.github/action/cached_deps
+        uses: ./.github/action/cached_deps
       # - name: Cache dependencies
       #   id: cache
       #   uses: actions/cache@v3
@@ -53,7 +55,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Cache dependencies
         id: cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
@@ -63,7 +65,7 @@ jobs:
       - name: Build website
         run: npm run build
       - name: Upload artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: dist-files
           path: dist
@@ -74,7 +76,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: Get build artifacts
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v7
         with:
           name: dist-files
           path: ./dist
