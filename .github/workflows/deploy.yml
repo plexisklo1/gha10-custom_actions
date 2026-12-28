@@ -10,7 +10,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: run custom dependency action
-        uses: ./.github/action/cached_deps
+        uses: ./.github/actions/cached_deps
       # - name: Cache dependencies
       #   id: cache
       #   uses: actions/cache@v6
@@ -28,7 +28,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: run custom dependency action
-        uses: ./.github/action/cached_deps
+        uses: ./.github/actions/cached_deps
       # - name: Cache dependencies
       #   id: cache
       #   uses: actions/cache@v3
@@ -54,7 +54,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: run custom dependency action
-        uses: ./.github/action/cached_deps
+        uses: ./.github/actions/cached_deps
       - name: Build website
         run: npm run build
       - name: Upload artifacts
